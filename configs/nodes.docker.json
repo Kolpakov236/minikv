@@ -1,0 +1,5 @@
+[
+  {"id": "node1", "addr": "node1:8001"},
+  {"id": "node2", "addr": "node2:8001"},
+  {"id": "node3", "addr": "node3:8001"}
+]

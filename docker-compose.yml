@@ -1,0 +1,28 @@
+services:
+  node1:
+    build: .
+    entrypoint: ["/bin/node", "-id=node1", "-addr=:8001"]
+    ports:
+      - "8001:8001"
+
+  node2:
+    build: .
+    entrypoint: ["/bin/node", "-id=node2", "-addr=:8001"]
+    ports:
+      - "8002:8001"
+
+  node3:
+    build: .
+    entrypoint: ["/bin/node", "-id=node3", "-addr=:8001"]
+    ports:
+      - "8003:8001"
+
+  router:
+    build: .
+    entrypoint: ["/bin/router", "-addr=:8000", "-config=/configs/nodes.docker.json"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      - node1
+      - node2
+      - node3
